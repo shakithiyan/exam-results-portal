@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Results Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1a365d;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #3182ce;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #2b6cb0;
+        }
+
+        .error {
+            color: #e53e3e;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .results-card {
+            display: none;
+            border-top: 4px solid #3182ce;
+            padding-top: 20px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .meta-item span {
+            font-weight: bold;
+            color: #4a5568;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+        }
+
+        .z-score-box {
+            background: #e6fffa;
+            border: 1px solid #319795;
+            color: #234e52;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .rank-box {
+            background: #feebc8;
+            border: 1px solid #dd6b20;
+            color: #742a2a;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Exam Results Portal</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Enter NIC Number or Index Number...">
+            <button onclick="searchResult()">Search</button>
+        </div>
+
+        <div id="errorMsg" class="error">Result not found. Please check the credentials.</div>
+
+        <div id="resultsCard" class="results-card">
+            <div class="meta-grid">
+                <div class="meta-item"><span>Name:</span>
+                    <div id="resName"></div>
+                </div>
+                <div class="meta-item"><span>NIC:</span>
+                    <div id="resNic"></div>
+                </div>
+                <div class="meta-item"><span>Stream:</span>
+                    <div id="resStream"></div>
+                </div>
+                <div class="meta-item"><span>Batch:</span>
+                    <div id="resBatch"></div>
+                </div>
+            </div>
+
+            <h3>Subject Results</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectRows"></tbody>
+            </table>
+
+            <div id="zScoreDisplay" class="z-score-box"></div>
+            <div id="rankDisplay" class="rank-box"></div>
+        </div>
+    </div>
+
+    <script src="students.js"></script>
+
+    <script>
+        // 1. Calculate statistical parameters dynamically across the whole dataset
+        function calculateStats(data) {
+            const subjects = ['Physics', 'Chemistry', 'Biology', 'CombinedMaths'];
+            let stats = {};
+
+            subjects.forEach(sub => {
+                let marksList = data.map(s => s.marks[sub]).filter(m => m !== undefined);
+                if (marksList.length > 0) {
+                    let mean = marksList.reduce((a, b) => a + b, 0) / marksList.length;
+                    let variance = marksList.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / marksList.length;
+                    let stdDev = Math.sqrt(variance) || 1; // Avoid division by zero
+                    stats[sub] = { mean, stdDev };
+                }
+            });
+            return stats;
+        }
+
+        const globalStats = calculateStats(studentData);
+
+        // 2. Helper function to calculate a student's final average Z-score
+        function getStudentZScore(student) {
+            let zSum = 0;
+            let count = 0;
+            for (let sub in student.marks) {
+                let marks = student.marks[sub];
+                if (globalStats[sub]) {
+                    let z = (marks - globalStats[sub].mean) / globalStats[sub].stdDev;
+                    zSum += z;
+                    count++;
+                }
+            }
+            return count > 0 ? (zSum / count) : 0;
+        }
+
+        // 3. Pre-calculate Z-scores and sort for District Ranking
+        const processedData = studentData.map(student => ({
+            ...student,
+            zScore: getStudentZScore(student)
+        }));
+
+        // 4. Grade Determination Logic
+        function getGrade(marks) {
+            if (marks >= 75) return 'A';
+            if (marks >= 65) return 'B';
+            if (marks >= 55) return 'C';
+            if (marks >= 35) return 'S';
+            return 'F';
+        }
+
+        // 5. Search Functionality
+        function searchResult() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('errorMsg');
+            const resultsCard = document.getElementById('resultsCard');
+
+            // Search by NIC or Index
+            const student = processedData.find(s => s.nic.toLowerCase() === query || (s.index && s.index.toLowerCase() === query));
+
+            if (!student) {
+                errorMsg.style.display = 'block';
+                resultsCard.style.display = 'none';
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+
+            // Calculate District Rank dynamically within their specific stream and district
+            const districtRank = processedData
+                .filter(s => s.district === student.district && s.stream === student.stream)
+                .sort((a, b) => b.zScore - a.zScore)
+                .findIndex(s => s.nic === student.nic) + 1;
+
+            // Populate Dashboard UI
+            document.getElementById('resName').innerText = student.name;
+            document.getElementById('resNic').innerText = student.nic;
+            document.getElementById('resStream').innerText = student.stream;
+            document.getElementById('resBatch').innerText = student.batch;
+
+            // Populate Subject Marks Table
+            const tbody = document.getElementById('subjectRows');
+            tbody.innerHTML = '';
+            for (let sub in student.marks) {
+                let row = `<tr>
+                <td>${sub}</td>
+                <td>${student.marks[sub]}</td>
+                <td><strong>${getGrade(student.marks[sub])}</strong></td>
+            </tr>`;
+                tbody.innerHTML += row;
+            }
+
+            // Display Calculations
+            document.getElementById('zScoreDisplay').innerText = `Final Z-Score: ${student.zScore.toFixed(4)}`;
+            document.getElementById('rankDisplay').innerText = `${student.district} District Rank: # ${districtRank}`;
+
+            resultsCard.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

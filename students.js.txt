@@ -1,0 +1,95 @@
+﻿{
+    "Student Directory": [
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "Streams: Physical Science (Maths) & Biological Science"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "Index No.",
+            "undefined": "Combined Maths"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1041",
+            "undefined": "82"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/5812",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1042",
+            "undefined": "58"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/5813",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/1043",
+            "undefined": "95"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/5814",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1044",
+            "undefined": "70"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/5815",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1045",
+            "undefined": "41"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/5816",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1046",
+            "undefined": "76"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/5817",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/1047",
+            "undefined": "88"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/5818",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1048",
+            "undefined": "61"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/5819",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/1049",
+            "undefined": "63"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2027/5820",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/1050",
+            "undefined": "50"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "AL2026/5821",
+            "undefined": "N/A"
+        },
+        {
+            "Advanced Level (A/L) Student Marksheet & Directory": "Average Marks (Valid Entries Only)",
+            "undefined": "NaN"
+        }
+    ]
+}
